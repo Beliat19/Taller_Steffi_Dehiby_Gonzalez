@@ -1,0 +1,50 @@
+<div class="contenedor">
+  <h1>Registro de materiales reciclables</h1>
+
+  <div class="formulario">
+    <label>Nombre del responsable</label>
+    <input type="text" [(ngModel)]="responsable" placeholder="Ej: Andrea" />
+
+    <label>Peso recolectado en kilogramos</label>
+    <input type="number" [(ngModel)]="peso" placeholder="Ej: 7" />
+
+    <label>Tipo de material</label>
+    <select [(ngModel)]="material">
+      <option value="">-- Seleccione --</option>
+      @for (o of opciones; track o) {
+        <option [value]="o">{{ o }}</option>
+      }
+    </select>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button class="btn-registrar" (click)="registrar()">Registrar</button>
+  </div>
+
+  <h2>Listado de entregas</h2>
+  <ul class="lista">
+    @for (x of entregas; track x.id) {
+      <li class="item">
+        <div>
+          <strong>{{ x.responsable }}</strong> — {{ x.peso }} kg — {{ x.material }}
+        </div>
+
+        @if (x.peso >= 5) {
+          <span class="etiqueta alta">Entrega grande</span>
+        } @else {
+          <span class="etiqueta baja">Entrega pequeña</span>
+        }
+
+        <button class="btn-eliminar" (click)="eliminar(x.id)">Eliminar</button>
+      </li>
+    } @empty {
+      <p>No hay registros disponibles</p>
+    }
+  </ul>
+
+  <div class="resumen">
+    Total: {{ entregas.length }} | Entrega grande: {{ totalAltos }} | Entrega pequeña: {{ totalBajos }}
+  </div>
+</div>

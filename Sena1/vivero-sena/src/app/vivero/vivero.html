@@ -1,0 +1,50 @@
+<div class="contenedor">
+  <h1>Registro de plantas del vivero</h1>
+
+  <div class="formulario">
+    <label>Nombre de la planta</label>
+    <input type="text" [(ngModel)]="nombre" placeholder="Ej: Rosa" />
+
+    <label>Altura en centímetros</label>
+    <input type="number" [(ngModel)]="altura" placeholder="Ej: 45" />
+
+    <label>Tipo de planta</label>
+    <select [(ngModel)]="tipo">
+      <option value="">-- Seleccione --</option>
+      @for (o of opciones; track o) {
+        <option [value]="o">{{ o }}</option>
+      }
+    </select>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button class="btn-registrar" (click)="registrar()">Registrar</button>
+  </div>
+
+  <h2>Listado de plantas</h2>
+  <ul class="lista">
+    @for (x of plantas; track x.id) {
+      <li class="item">
+        <div>
+          <strong>{{ x.nombre }}</strong> — {{ x.altura }} cm — {{ x.tipo }}
+        </div>
+
+        @if (x.altura >= 30) {
+          <span class="etiqueta alta">Planta alta</span>
+        } @else {
+          <span class="etiqueta baja">Planta baja</span>
+        }
+
+        <button class="btn-eliminar" (click)="eliminar(x.id)">Eliminar</button>
+      </li>
+    } @empty {
+      <p>No hay registros disponibles</p>
+    }
+  </ul>
+
+  <div class="resumen">
+    Total: {{ plantas.length }} | Planta alta: {{ totalAltos }} | Planta baja: {{ totalBajos }}
+  </div>
+</div>

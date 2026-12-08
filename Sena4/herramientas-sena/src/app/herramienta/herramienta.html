@@ -1,0 +1,50 @@
+<div class="contenedor">
+  <h1>Control de herramientas del taller</h1>
+
+  <div class="formulario">
+    <label>Nombre de la herramienta</label>
+    <input type="text" [(ngModel)]="nombre" placeholder="Ej: Taladro" />
+
+    <label>Horas acumuladas de uso</label>
+    <input type="number" [(ngModel)]="horas" placeholder="Ej: 65" />
+
+    <label>Área de uso</label>
+    <select [(ngModel)]="area">
+      <option value="">-- Seleccione --</option>
+      @for (o of opciones; track o) {
+        <option [value]="o">{{ o }}</option>
+      }
+    </select>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button class="btn-registrar" (click)="registrar()">Registrar</button>
+  </div>
+
+  <h2>Listado de herramientas</h2>
+  <ul class="lista">
+    @for (x of herramientas; track x.id) {
+      <li class="item">
+        <div>
+          <strong>{{ x.nombre }}</strong> — {{ x.horas }} horas — {{ x.area }}
+        </div>
+
+        @if (x.horas >= 50) {
+          <span class="etiqueta alta">Requiere revisión</span>
+        } @else {
+          <span class="etiqueta baja">Uso normal</span>
+        }
+
+        <button class="btn-eliminar" (click)="eliminar(x.id)">Eliminar</button>
+      </li>
+    } @empty {
+      <p>No hay registros disponibles</p>
+    }
+  </ul>
+
+  <div class="resumen">
+    Total: {{ herramientas.length }} | Requiere revisión: {{ totalAltos }} | Uso normal: {{ totalBajos }}
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="contenedor">
+  <h1>Registro de talleres culturales</h1>
+
+  <div class="formulario">
+    <label>Nombre del taller</label>
+    <input type="text" [(ngModel)]="nombre" placeholder="Ej: Percusión" />
+
+    <label>Número de cupos</label>
+    <input type="number" [(ngModel)]="cupos" placeholder="Ej: 30" />
+
+    <label>Categoría</label>
+    <select [(ngModel)]="categoria">
+      <option value="">-- Seleccione --</option>
+      @for (o of opciones; track o) {
+        <option [value]="o">{{ o }}</option>
+      }
+    </select>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button class="btn-registrar" (click)="registrar()">Registrar</button>
+  </div>
+
+  <h2>Listado de talleres</h2>
+  <ul class="lista">
+    @for (x of talleres; track x.id) {
+      <li class="item">
+        <div>
+          <strong>{{ x.nombre }}</strong> — {{ x.cupos }} cupos — {{ x.categoria }}
+        </div>
+
+        @if (x.cupos >= 25) {
+          <span class="etiqueta alta">Capacidad alta</span>
+        } @else {
+          <span class="etiqueta baja">Capacidad reducida</span>
+        }
+
+        <button class="btn-eliminar" (click)="eliminar(x.id)">Eliminar</button>
+      </li>
+    } @empty {
+      <p>No hay talleres registrados</p>
+    }
+  </ul>
+
+  <div class="resumen">
+    Total: {{ talleres.length }} | Capacidad alta: {{ totalAltos }} | Capacidad reducida: {{ totalBajos }}
+  </div>
+</div>
